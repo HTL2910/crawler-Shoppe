@@ -1,0 +1,5 @@
+1: Chỉ chạy trên giao diện web người dùng: Extension phụ thuộc vào tab Chrome đang mở và DOM thực tế của Shopee Việt Nam (shopee.vn).
+2: ĐÃ HỖ TRỢ tìm kiếm theo từ khóa (keyword search): Hỗ trợ nhập trực tiếp từ khóa (ví dụ: 'áo thun nam', 'giày sneaker'), dán link tìm kiếm https://shopee.vn/search?keyword=..., hoặc quét tab tìm kiếm Shopee đang mở. Tự chuyển trang, gom nhóm theo từ khóa và xuất sheet riêng.
+3: Không tự vượt CAPTCHA / Đăng nhập: Khi gặp xác minh danh tính hoặc chuyển hướng login, extension dừng lại, hiển thị cảnh báo để người dùng xử lý thủ công trên tab rồi bấm "Tiếp tục".
+4: ĐÃ HỖ TRỢ AUTOMATION TRẠM CÀO (Worker Mode - v1.3.0): Tự động nhận task từ Website của team (GET /tasks/pending), tự mở tab cào và đẩy dữ liệu sản phẩm từng trang (POST /tasks/:id/batches) lên server website team theo thời gian thực.
+5: Lưu trữ linh hoạt: Hỗ trợ cả xuất Excel/CSV cục bộ lẫn đẩy trực tiếp vào cơ sở dữ liệu của Website Deploy qua REST API.

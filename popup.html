@@ -1,0 +1,60 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>crawler Shoppe</title><link rel="stylesheet" href="popup.css"></head><body>
+<header><div class="logo">S<span>↓</span></div><div><h1>crawler Shoppe</h1><p>Thu thập danh mục &amp; từ khóa · v1.3.0</p></div><button id="refresh" class="icon" title="Làm mới trạng thái" aria-label="Làm mới trạng thái">↻</button></header>
+<nav class="tabs" role="tablist" aria-label="Chức năng"><button id="tab-crawl" role="tab" aria-selected="true" aria-controls="crawl-panel">Thu thập</button><button id="tab-worker" role="tab" aria-selected="false" aria-controls="worker-panel">Trạm Cào (API)</button><button id="tab-log" role="tab" aria-selected="false" aria-controls="log-panel">Log <span id="log-count">0</span></button></nav>
+<main><div id="crawl-panel" role="tabpanel" aria-labelledby="tab-crawl"><div class="state-row"><span id="badge">SẴN SÀNG</span><span id="site">shopee.vn</span></div><h2>Danh mục / Từ khóa → dữ liệu của bạn</h2><p class="intro">Tự quét hết từng danh mục hoặc từ khóa · mỗi mục một sheet Excel.</p>
+<details id="category-config" open><summary>Chọn danh mục / từ khóa <span id="selection-count"></span></summary><fieldset id="category-picker"><div class="picker-tools"><button id="select-all" type="button">Chọn tất cả</button><button id="select-none" type="button">Bỏ chọn</button></div><div id="category-options"></div><label for="category-urls" class="url-label">Thêm URL danh mục, link tìm kiếm hoặc từ khóa (mỗi dòng một mục)</label><textarea id="category-urls" rows="3" placeholder="https://shopee.vn/Men-Clothes-cat.11035567&#10;https://shopee.vn/search?keyword=áo+thun&#10;giày thể thao nam"></textarea><p>Chưa chọn mục nào: quét danh mục hoặc trang tìm kiếm đang mở. Danh sách đã chọn áp dụng khi bấm Quét mới.</p></fieldset></details>
+<div id="category-current" hidden></div><details id="category-progress" hidden><summary id="category-summary">Tiến độ thu thập</summary><ul id="category-queue"></ul></details>
+<section class="stats" aria-label="Tiến độ"><div><strong id="count">0</strong><span>SP theo nhóm</span></div><div><strong id="pages">0 / —</strong><span>Trang của mục hiện tại</span></div><div><strong id="missing">0</strong><span>Ô chờ tải</span></div></section>
+<progress id="progress" value="0" max="1" aria-label="Tiến độ số trang"></progress><p id="note" role="status">Mở danh mục hoặc tìm kiếm Shopee rồi bấm Bắt đầu.</p><p id="error" role="alert" hidden></p>
+<div class="controls"><button id="start" class="primary">Bắt đầu từ trang 1</button><button id="stop" class="danger" disabled>Dừng</button><button id="resume" class="primary" hidden>Tiếp tục</button></div>
+<div class="section-title"><h3>Sản phẩm vừa lưu</h3><span>4 gần nhất</span></div><ul id="preview"><li class="empty">Chưa có dữ liệu. Sản phẩm sẽ hiện ở đây sau lượt quét đầu tiên.</li></ul>
+<section class="exports"><h3>Xuất dữ liệu</h3><div><button id="xlsx" disabled>↓ Excel .xlsx</button><button id="csv" disabled>↓ CSV</button></div><p>Excel: mỗi danh mục hoặc từ khóa một sheet. CSV: bảng chung có cột danh mục/từ khóa. Có thể xuất giữa phiên.</p></section>
+<details><summary>Cách hoạt động</summary><p>Mở tab Shopee, chọn các danh mục, dán URL hoặc nhập từ khóa cần tìm kiếm. Extension quét từ trang 1 đến hết rồi chuyển mục kế tiếp. Nếu dùng bộ lọc, dán URL có bộ lọc cần giữ. Khi trang yêu cầu xác minh, xử lý trên Shopee rồi bấm Tiếp tục.</p><p>Chỉ lấy dữ liệu trên thẻ sản phẩm. “100k+” là số bán tối thiểu, không phải số chính xác. Dữ liệu lưu trên máy; gỡ extension sẽ xóa dữ liệu.</p></details>
+</div>
+
+<section id="worker-panel" role="tabpanel" aria-labelledby="tab-worker" hidden>
+<h2>Trạm Cào Tự Động (Worker Mode)</h2>
+<p class="intro">Tự động nhận task từ Website team và đẩy dữ liệu sản phẩm cào Shopee lên server.</p>
+<div class="worker-card">
+  <div class="state-row">
+    <span id="worker-badge">ĐANG TẮT</span>
+    <span id="worker-last-sync">Chưa đồng bộ</span>
+  </div>
+  <div class="worker-toggle-row">
+    <label for="worker-enabled"><b>Bật chế độ Trạm Cào (Worker)</b></label>
+    <input type="checkbox" id="worker-enabled">
+  </div>
+  <div class="worker-field">
+    <label for="worker-server-url" class="url-label">Server API Base URL</label>
+    <input type="url" id="worker-server-url" placeholder="https://api.team.com/api/crawl" class="worker-input">
+  </div>
+  <div class="worker-field">
+    <label for="worker-api-key" class="url-label">API Secret Key (Bearer Token)</label>
+    <input type="password" id="worker-api-key" placeholder="sk_live_..." class="worker-input">
+  </div>
+  <div class="worker-interval-row">
+    <label for="worker-interval">Tần suất kiểm tra task:</label>
+    <select id="worker-interval">
+      <option value="10">10 giây</option>
+      <option value="15" selected>15 giây</option>
+      <option value="30">30 giây</option>
+      <option value="60">1 phút</option>
+    </select>
+  </div>
+  <div class="worker-actions">
+    <button id="worker-save" class="primary" type="button">Lưu Cấu Hình</button>
+    <button id="worker-test" type="button">Kiểm Tra Kết Nối</button>
+    <button id="worker-poll" type="button">Lấy Task Ngay</button>
+  </div>
+  <p id="worker-feedback" role="status" hidden></p>
+</div>
+<details>
+  <summary>Hướng dẫn kết nối Website Team</summary>
+  <p>1. Nhập URL API backend của team (ví dụ: https://api.team.com/api/crawl).</p>
+  <p>2. Nhập API Secret Key và bấm <b>Kiểm Tra Kết Nối</b>.</p>
+  <p>3. Bật công tắc <b>Bật chế độ Trạm Cào</b> và bấm <b>Lưu Cấu Hình</b>.</p>
+  <p>Extension sẽ chạy ngầm nhận từ khóa cần cào và tự động đẩy sản phẩm về database của website team.</p>
+</details>
+</section>
+
+<section id="log-panel" role="tabpanel" aria-labelledby="tab-log" hidden><h2>Nhật ký hoạt động</h2><p class="intro">Cảnh báo và lỗi kèm thời điểm, trang và nguyên nhân.</p><div class="log-tools"><label for="log-filter">Hiển thị</label><select id="log-filter"><option value="issues">Cảnh báo &amp; lỗi</option><option value="all">Tất cả</option></select><button id="log-download" disabled>↓ Tải log</button></div><p class="log-hint">Giữ tối đa 300 sự kiện của phiên. Tải file JSON để gửi khi cần kiểm tra lỗi.</p><ul id="log-list" aria-live="polite"></ul></section></main><footer>Danh mục Shopee Việt Nam · dữ liệu lưu cục bộ</footer><script src="policy.js"></script><script src="categories.js"></script><script src="export.js"></script><script src="popup.js"></script></body></html>
