@@ -1,6 +1,8 @@
-# crawler Shoppe · v1.2.0
+# crawler Shoppe · v1.3.0
 
-Extension Chrome cho Shopee Việt Nam: chọn nhiều danh mục hoặc nhập từ khóa tìm kiếm, tự cuộn và chuyển hết các trang của từng mục, sau đó chuyển sang mục kế tiếp. Xuất một file Excel với mỗi danh mục/từ khóa một sheet; hoặc CSV chung có cột danh mục/từ khóa. Không cần Node, Python, tài khoản tool hoặc API key để sử dụng.
+Extension Chrome cho Shopee Việt Nam: chọn nhiều danh mục hoặc nhập từ khóa tìm kiếm, tự cuộn và chuyển hết các trang của từng mục, sau đó chuyển sang mục kế tiếp. Hỗ trợ 2 chế độ:
+1. **Chế độ Thủ công (Local):** Xuất file Excel/CSV mỗi danh mục/từ khóa một sheet.
+2. **Chế độ Trạm Cào Tự Động (Worker Mode):** Tự động nhận task từ Website team và đẩy sản phẩm cào được về API database theo thời gian thực (hỗ trợ chạy 24/7 trên InstaBox Cloud hoặc máy tính cá nhân).
 
 ## Cài trên Chrome Windows
 

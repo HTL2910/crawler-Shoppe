@@ -3,3 +3,21 @@
 .tabs{display:flex;padding:0 22px;border-bottom:1px solid #e8ecf0;gap:18px}.tabs button{border:0;border-radius:0;background:transparent;padding:12px 4px;border-bottom:2px solid transparent;color:#77818c}.tabs button[aria-selected="true"]{border-bottom-color:#ee4d2d;color:#c63d22}.tabs span{display:inline-block;border-radius:12px;padding:1px 6px;background:#eef0f3;font-size:10px}.tabs span.issue{background:#fff0e6;color:#a74518}.log-tools{display:flex;align-items:center;gap:8px;font-size:11px}.log-tools select{min-width:0;flex:1;border:1px solid #dfe4e9;border-radius:7px;padding:8px 4px;background:white;color:#334155}.log-tools button{font-size:11px;white-space:nowrap}.log-hint{font-size:10px;color:#87919b;line-height:1.6}#log-list{list-style:none;margin:12px 0 0;padding:0;max-height:390px;overflow:auto}#log-list li{border:1px solid #edf0f3;border-left:3px solid #a7b4c2;border-radius:7px;padding:10px;margin-bottom:9px;background:#fafbfc}#log-list li.warn{border-left-color:#e8a33b;background:#fffaf2}#log-list li.error{border-left-color:#e15b49;background:#fff6f4}.log-meta{display:flex;gap:6px;justify-content:space-between;font-size:10px;color:#7c8792}.log-code{display:block;font-family:monospace;font-size:10px;color:#707c88;margin:7px 0 4px;overflow-wrap:anywhere}.log-message{margin:0;font-size:12px;line-height:1.65;overflow-wrap:anywhere}.log-details{font-family:monospace;font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}.log-empty{font-size:12px;color:#87919b;line-height:1.6}
 
 #category-config{margin:0 0 16px;border:1px solid #e8ecf0;border-radius:9px;padding:10px}#category-config summary{font-weight:650;color:#384557}#selection-count{font-weight:400;color:#8a94a1}#category-picker{padding:0;border:0;margin:9px 0 0;min-width:0}.picker-tools{display:flex;gap:8px;margin-bottom:8px}.picker-tools button{font-size:11px;min-height:30px;padding:5px 9px}#category-options{max-height:155px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}#category-options label{display:flex;align-items:center;gap:6px;padding:5px 1px;line-height:1.35;color:#475569;font-size:11px}#category-options input{accent-color:#ee4d2d;flex-shrink:0}#category-picker:disabled{opacity:.6}.url-label{display:block;margin:10px 0 5px;color:#475569}#category-urls{width:100%;resize:vertical;min-height:62px;border:1px solid #dfe4e9;border-radius:6px;padding:8px;font:11px/1.6 system-ui}#category-picker p{margin:5px 0 0;font-size:10px}#category-current{background:#fff2ec;color:#ac432a;padding:9px 11px;border-radius:8px;font-weight:650;margin-bottom:8px;font-size:12px}#category-progress{margin:0 0 12px}#category-queue{padding:0;list-style:none;max-height:140px;overflow:auto}#category-queue li{display:flex;gap:8px;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eef0f3}#category-queue li b{white-space:nowrap;font-size:9px;color:#617084}.log-meta{flex-wrap:wrap}
+
+.worker-card{background:#fafbfc;border:1px solid #e8ecf0;border-radius:10px;padding:14px;margin-bottom:14px}
+.worker-toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #edf0f3;margin-bottom:12px}
+.worker-toggle-row input{accent-color:#ee4d2d;width:18px;height:18px;cursor:pointer}
+.worker-field{margin-bottom:12px}
+.worker-input{width:100%;border:1px solid #dfe4e9;border-radius:6px;padding:8px 10px;font:inherit;font-size:12px}
+.worker-input:focus{outline:2px solid #ffc9ac;border-color:#ee4d2d}
+.worker-interval-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:12px}
+.worker-interval-row select{border:1px solid #dfe4e9;border-radius:6px;padding:6px 10px;font:inherit;font-size:12px;background:white}
+.worker-actions{display:flex;gap:6px;margin-bottom:10px}
+.worker-actions button{flex:1;font-size:11px;min-height:34px;padding:6px 8px}
+#worker-feedback{font-size:11px;padding:8px 10px;border-radius:6px;margin:8px 0 0;line-height:1.5}
+#worker-feedback.success{background:#e9f8ef;color:#168149}
+#worker-feedback.error{background:#fff0eb;color:#b2381e}
+#worker-badge{background:#f0f3f5;color:#5c6877;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 8px;border-radius:20px}
+#worker-badge.active{background:#e9f8ef;color:#168149}
+#worker-last-sync{font-size:11px;color:#87919b}
+
