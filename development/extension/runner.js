@@ -21,7 +21,7 @@
    const fingerprint=JSON.stringify([scan.signature,scan.cardCount,scan.missing,scan.rows.map(r=>[r.price_text,r.image_url,r.sold_text])]);
    if(fingerprint!==lastSaved){const r=await io.send({type:'PROGRESS',runId:state.runId,scan});if(io.cancelled()||r.cancelled||r.ignored)return;if(!r.ok)throw Error(r.error||'Không lưu được dữ liệu.');lastSaved=fingerprint;}
    stable=io.atBottom()&&fingerprint===last?stable+1:0;last=fingerprint;
-   if(stable>=3&&(scan.missing===0||(scan.rows.length>=30&&scan.diagnostics?.cardsWithoutLink===scan.missing))){
+   if(stable>=3&&scan.missing===0){
     const r=await io.send({type:'PAGE',runId:state.runId,scan});if(io.cancelled()||r.cancelled||r.ignored)return;if(!r.ok)throw Error(r.error||'Không lưu được trang.');
     if(r.state?.status==='error')return;
     return;

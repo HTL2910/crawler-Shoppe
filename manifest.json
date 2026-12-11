@@ -1,20 +1,17 @@
 {
   "manifest_version": 3,
   "name": "crawler Shoppe",
-  "version": "1.3.0",
+  "version": "1.2.0",
   "minimum_chrome_version": "120",
-  "description": "Quét danh mục & từ khóa Shopee, tự chuyển trang, lưu tiến độ, xuất Excel và tự động đồng bộ API cho website team.",
+  "description": "Quét danh mục & từ khóa Shopee, tự chuyển trang, lưu tiến độ và xuất Excel mỗi nhóm một sheet.",
   "permissions": [
     "storage",
     "tabs",
-    "unlimitedStorage",
-    "alarms"
+    "unlimitedStorage"
   ],
   "host_permissions": [
     "https://shopee.vn/*",
-    "https://www.shopee.vn/*",
-    "http://*/*",
-    "https://*/*"
+    "https://www.shopee.vn/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -26,8 +23,8 @@
   "content_scripts": [
     {
       "matches": [
-      "https://shopee.vn/*",
-      "https://www.shopee.vn/*"
+        "https://shopee.vn/*",
+        "https://www.shopee.vn/*"
       ],
       "js": [
         "policy.js",

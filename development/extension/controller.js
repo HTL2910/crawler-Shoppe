@@ -43,7 +43,7 @@
     const tab=await deps.getTab(m.tabId);if(!C.allowedTab(tab.url))throw Error('Mở một tab Shopee rồi thử lại.');
     const categories=m.type==='START'?C.normalize(m.categories||[tab.url]):s.categories;
     volatileError='';volatileLogs=[];const time=new Date(now()).toISOString();
-    if(m.type==='START')s={categories,categoryIndex:0,runId:deps.uuid(),status:'running',phase:'loading',tabId:tab.id,browserSession:await deps.sessionId(),sourceUrl:categories[0].url,scope:categories[0].scope,expectedPage:0,checkpointUrl:categories[0].url,pages:{},rows:[],logs:[],previousSignature:null,total:null,missing:0,startedAt:time,owner:null,retired:[],navigationStartedAt:now(),note:'Đang mở trang 1…',syncTask:m.syncTask||null};
+    if(m.type==='START')s={categories,categoryIndex:0,runId:deps.uuid(),status:'running',phase:'loading',tabId:tab.id,browserSession:await deps.sessionId(),sourceUrl:categories[0].url,scope:categories[0].scope,expectedPage:0,checkpointUrl:categories[0].url,pages:{},rows:[],logs:[],previousSignature:null,total:null,missing:0,startedAt:time,owner:null,retired:[],navigationStartedAt:now(),note:'Đang mở trang 1…'};
     else s={...s,runId:deps.uuid(),status:'running',phase:'loading',tabId:tab.id,browserSession:await deps.sessionId(),owner:null,retired:[],navigationStartedAt:now(),note:'Đang trở lại trang '+(s.expectedPage+1)+'…'};
     log(s,'info',m.type==='START'?'RUN_STARTED':'RUN_RESUMED',s.note);
     await deps.write(s);liveTab=s.tabId;return navigate(s,stamp);
@@ -72,9 +72,7 @@
    if(m.type==='ERROR'){
     // A successful full navigation can close the old message channel before its response.
     if(['navigating','category-loading'].includes(s.phase)&&(P.pageIndex(from.url)!==s.expectedPage||P.scope(from.url)!==s.scope))return {ok:false,ignored:true};
-    s={...s,status:'error',navigationStartedAt:null,note:safeMessage(m.error||'Không đọc được trang.')};log(s,m.level||'error',m.code||'CONTENT_ERROR',s.note,m.details);await deps.write(s);
-    if(typeof deps.onTaskFailed==='function'&&s.syncTask)try{await deps.onTaskFailed(s,{reason:s.note,lastPage:s.expectedPage+1,syncTask:s.syncTask});}catch{}
-    return result(s);
+    s={...s,status:'error',navigationStartedAt:null,note:safeMessage(m.error||'Không đọc được trang.')};log(s,m.level||'error',m.code||'CONTENT_ERROR',s.note,m.details);await deps.write(s);return result(s);
    }
    if(!['PROGRESS','PAGE'].includes(m.type)||P.scope(from.url)!==s.scope||P.pageIndex(from.url)!==s.expectedPage)return {ok:false,ignored:true};
    const scan=m.scan;if(!scan||scan.page!==s.expectedPage+1||!Array.isArray(scan.rows)||scan.rows.length>1000)return {ok:false,ignored:true};
@@ -88,7 +86,6 @@
     try{
      action=P.decide(s,scan);s.pages={...s.pages,[s.expectedPage]:scan.signature};s.previousSignature=scan.signature;
      log(s,'info','PAGE_SAVED','Đã lưu trang '+scan.page+'.',{page:scan.page,rows:scan.rows.length,pagesDone:Object.keys(s.pages).length});
-     if(typeof deps.onPageSaved==='function')try{await deps.onPageSaved(s,{page:scan.page,rows:scan.rows,keyword:s.categories?.[s.categoryIndex]?.name||C.nameOf(s.sourceUrl),syncTask:s.syncTask});}catch{}
      if(action.type==='complete'){
       const categories=[...s.categories];const current=categories[s.categoryIndex];
       log(s,'info','CATEGORY_COMPLETED','Hoàn tất '+current.name+'.',{rows:s.rows.length,pagesDone:Object.keys(s.pages).length});
@@ -100,7 +97,6 @@
       }else{
        categories[s.categoryIndex]={...current,status:'completed'};s.categories=categories;s.status='completed';s.phase='done';
        s.note=`Hoàn tất ${categories.length} mục · ${C.groups(s).reduce((n,g)=>n+g.rows.length,0)} sản phẩm theo nhóm.`;log(s,'info','RUN_COMPLETED',s.note);
-       if(typeof deps.onTaskCompleted==='function')try{await deps.onTaskCompleted(s,{totalItems:C.groups(s).reduce((n,g)=>n+g.rows.length,0),totalPages:Object.keys(s.pages).length,categories:s.categories,syncTask:s.syncTask});}catch{}
       }
      }
      else{s.expectedPage++;s.checkpointUrl=action.url;s.phase='navigating';s.navigationStartedAt=now();s.note=`Đã lưu trang ${scan.page}. Đang mở trang ${scan.page+1} qua Chrome…`;log(s,'info','NAVIGATION_REQUESTED',s.note);}

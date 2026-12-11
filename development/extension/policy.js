@@ -18,11 +18,9 @@
  function fresh(signature,previous){if(!signature)return false;if(!previous)return true;const prior=new Set(previous.split('|'));return signature.split('|').some(id=>!prior.has(id));}
  function decide(state,scan){
   if(scan.page!==state.expectedPage+1)throw Error('Danh sách chưa khớp trang cần quét.');
-  const allowEmptyAdSlots=scan.rows.length>=30&&(scan.diagnostics?.cardsWithoutLink||0)===scan.missing;
-  if(!scan.rows.length||(scan.missing&&!allowEmptyAdSlots))throw Error('Trang còn sản phẩm chưa tải đủ.');
+  if(!scan.rows.length||scan.missing)throw Error('Trang còn sản phẩm chưa tải đủ.');
   if(!fresh(scan.signature,state.previousSignature)||Object.values(state.pages||{}).includes(scan.signature))throw Error('Danh sách sản phẩm lặp lại; chưa xác nhận được trang mới.');
-  const maxP=state.syncTask?.max_pages||state.syncTask?.maxPages;
- if((scan.atEnd&&scan.total===scan.page)||(maxP&&scan.page>=maxP))return {type:'complete'};
+  if(scan.atEnd&&scan.total===scan.page)return {type:'complete'};
   if(!scan.nextUrl||scope(scan.nextUrl)!==state.scope||pageIndex(scan.nextUrl)!==state.expectedPage+1)throw Error('Không xác định được trang tiếp theo. Dữ liệu đã lưu, cần kiểm tra.');
   return {type:'next',url:scan.nextUrl};
  }
